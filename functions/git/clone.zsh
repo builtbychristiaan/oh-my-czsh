@@ -52,16 +52,10 @@ function clone() {
 
   cd "$repo_dir" || return 1
 
-  project_alias="${repo_name:l}"
-  project_alias="${project_alias//[^A-Za-z0-9_-]/-}"
-  while [[ "$project_alias" == *--* ]]; do
-    project_alias="${project_alias//--/-}"
-  done
-  project_alias="${project_alias#-}"
-  project_alias="${project_alias%-}"
+  project_alias="$(get_project_alias "$repo_name")"
 
   echo "${BLUE}→ Registering project for nav/run${NC}"
-  if ! register_project "$project_alias" "$repo_dir" "echo 'no run command set up yet'"; then
+  if ! register_project "$project_alias" "$repo_dir" "$_CZSH_DEFAULT_RUN_COMMAND"; then
     echo "${YELLOW}Warning:${NC} Repo was cloned but was not added to projects.config.zsh."
   fi
 
